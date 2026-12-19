@@ -17,8 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import io.github.ardavan39.docuextract.TestFixtures;
 
@@ -123,13 +122,10 @@ class OllamaFieldExtractorTest {
 
     /** Wraps model output the way Ollama's /api/chat does. */
     private String answer(String content) {
-        try {
-            return objectMapper.writeValueAsString(Map.of(
-                    "model", "test-model",
-                    "message", Map.of("role", "assistant", "content", content),
-                    "done", true));
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
-        }
+        // Jackson 3 exceptions are unchecked
+        return objectMapper.writeValueAsString(Map.of(
+                "model", "test-model",
+                "message", Map.of("role", "assistant", "content", content),
+                "done", true));
     }
 }

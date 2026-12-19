@@ -157,7 +157,7 @@ mvn verify
 
 ## Tech stack
 
-Java 21 · Spring Boot 3.5 · PostgreSQL 16 · Flyway · Hibernate · Apache PDFBox · Tesseract ·
+Java 21 · Spring Boot 4.1 · PostgreSQL 16 · Flyway · Hibernate · Apache PDFBox · Tesseract ·
 Ollama · Testcontainers · Docker · GitHub Actions
 
 ## License
